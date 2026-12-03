@@ -536,7 +536,51 @@ a{color:inherit}
   font-size:10px;
   line-height:2;
 }
+/* TIGA PILIHAN WEDDING GIFT */
+.gift-card {
+  width: min(90%, 400px);
+}
 
+.gift-method {
+  color: #d9cba8;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.gift-number {
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+
+.gift-qr {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  background: white;
+  padding: 10px;
+  margin: 20px auto;
+  border-radius: 4px;
+}
+
+/* Tampilan di layar besar */
+@media (min-width: 850px) {
+  .gift .container {
+    width: min(95%, 1100px);
+  }
+
+  .gift-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .gift-card {
+    width: 100%;
+    margin: 25px 0 0;
+  }
+}
 .copy-button{
   margin-top:17px;
   padding:12px 20px;
@@ -1211,16 +1255,51 @@ body.opened .music-button{display:block}
       dapat melalui:
     </p>
 
+    <div class="gift-options">
+
+        <!-- PILIHAN 1: TRANSFER BANK -->
     <div class="gift-card">
+      <p class="gift-method">01 · BANK TRANSFER</p>
       <h3>BANK BCA</h3>
       <p>Nomor rekening</p>
 
-      <h3 id="accountNumber">1234567890</h3>
+      <h3 class="gift-number">1234567890</h3>
 
       <p>Atas nama Olivia</p>
 
-      <button class="copy-button" onclick="copyAccount()">
+      <button class="copy-button"
+        onclick="copyGift('1234567890')">
         SALIN NOMOR REKENING
+      </button>
+    </div>
+
+    <!-- PILIHAN 2: QRIS -->
+    <div class="gift-card">
+      <p class="gift-method">02 · SCAN QR</p>
+      <h3>QRIS</h3>
+      <p>Scan kode QR di bawah ini</p>
+
+      <img
+        class="gift-qr"
+        src="qris.png"
+        alt="QR Code Wedding Gift">
+
+      <p>Scan melalui aplikasi pembayaran yang mendukung QRIS.</p>
+    </div>
+
+    <!-- PILIHAN 3: DANA -->
+    <div class="gift-card">
+      <p class="gift-method">03 · E-WALLET</p>
+      <h3>DANA</h3>
+      <p>Nomor DANA</p>
+
+      <h3 class="gift-number">081234567890</h3>
+
+      <p>Atas nama Olivia</p>
+
+      <button class="copy-button"
+        onclick="copyGift('081234567890')">
+        SALIN NOMOR DANA
       </button>
     </div>
 
@@ -1422,18 +1501,17 @@ music.addEventListener("ended",()=>{
 });
 
 /* =================================
-   SALIN NOMOR REKENING
+   SALIN NOMOR REKENING / DANA
 ================================= */
 
-function copyAccount(){
-
-  const account =
-    document.getElementById("accountNumber").textContent.trim();
-
-  navigator.clipboard.writeText(account)
-    .then(()=>alert("Nomor rekening berhasil disalin."))
-    .catch(()=>alert("Silakan salin nomor rekening secara manual."));
-
+function copyGift(number) {
+  navigator.clipboard.writeText(number)
+    .then(() => {
+      alert("Nomor berhasil disalin.");
+    })
+    .catch(() => {
+      alert("Silakan salin nomor secara manual: " + number);
+    });
 }
 
 /* =================================
